@@ -10,7 +10,7 @@ permissions:
 
 env:
   GATE: main
-  MARK: candidate-a
+  MARK: candidate-b3
 
 jobs:
   judge:
@@ -33,7 +33,7 @@ jobs:
           ls -la tree/probe 2>/dev/null || echo 'no probe folder'
       - name: Judge
         run: |
-          m=tree/probe
+          m=tree/ignored
           if [ -f "$m/sleep-$GATE" ] && [ "$GITHUB_EVENT_NAME" = merge_group ]; then
             s=$(tr -dc 0-9 < "$m/sleep-$GATE"); echo "sleep $s"; sleep "$s"
           fi
