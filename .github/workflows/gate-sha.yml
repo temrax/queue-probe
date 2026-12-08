@@ -10,7 +10,7 @@ permissions:
 
 env:
   GATE: sha
-  MARK: setup
+  MARK: candidate-a
 
 jobs:
   judge:
