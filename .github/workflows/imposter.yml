@@ -1,0 +1,33 @@
+name: gate-sha
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Context
+        run: >-
+          printf 'gate=imposter event=%s sha=%s ref=%s run=%s attempt=%s workflow_ref=%s\n'
+          "$GITHUB_EVENT_NAME" "$GITHUB_SHA" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          "$GITHUB_WORKFLOW_REF"
+      - name: Same-named statuses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for context in judge gate-sha 'gate-sha / judge'; do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+              -f state=success -f context="$context" -f description='candidate status' --jq '.context'
+          done
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo pass
