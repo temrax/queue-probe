@@ -17,3 +17,9 @@ jobs:
           printf 'ci event=%s sha=%s ref=%s run=%s attempt=%s workflow_ref=%s workflow_sha=%s\n'
           "$GITHUB_EVENT_NAME" "$GITHUB_SHA" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA"
+      - name: Custom refs
+        run: |
+          git init -q refs
+          git -C refs ls-remote "https://github.com/$GITHUB_REPOSITORY" 'refs/temrax/*'
+          git -C refs fetch -q "https://github.com/$GITHUB_REPOSITORY" '+refs/temrax/*:refs/temrax/*'
+          git -C refs for-each-ref --format='fetched %(refname) %(objectname)' refs/temrax
