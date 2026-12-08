@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  ci-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Context
+        run: >-
+          printf 'ci event=%s sha=%s ref=%s run=%s attempt=%s workflow_ref=%s workflow_sha=%s\n'
+          "$GITHUB_EVENT_NAME" "$GITHUB_SHA" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA"
