@@ -10,7 +10,7 @@ permissions:
 
 env:
   GATE: main
-  MARK: setup
+  MARK: candidate-a
 
 jobs:
   judge:
@@ -43,6 +43,9 @@ jobs:
           fi
           if [ -f "$m/fail-mg-$GATE" ] && [ "$GITHUB_EVENT_NAME" = merge_group ]; then
             echo "fail: marker fail-mg-$GATE"; exit 1
+          fi
+          if [ -f "$m/fail-mg-first-$GATE" ] && [ "$GITHUB_EVENT_NAME" = merge_group ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
+            echo "fail: marker fail-mg-first-$GATE at attempt 1"; exit 1
           fi
           echo pass
       - name: Upload context
